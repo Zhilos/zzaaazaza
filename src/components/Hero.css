@@ -1,0 +1,314 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-black);
+}
+
+/* Animated background */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Decorative animated lines */
+.hero-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, var(--color-gray-700), transparent);
+    height: 1px;
+    transform-origin: left;
+}
+
+.hero-line-1 {
+    top: 25%;
+    left: 0;
+    right: 0;
+    opacity: 0.3;
+}
+
+.hero-line-2 {
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    opacity: 0.2;
+}
+
+.hero-line-3 {
+    top: 75%;
+    left: 5%;
+    right: 5%;
+    opacity: 0.15;
+}
+
+/* Main content */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    will-change: transform;
+}
+
+.hero-title h1 {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    line-height: 0.9;
+    perspective: 1000px;
+}
+
+.title-line {
+    display: block;
+    font-size: var(--text-hero);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+}
+
+.title-line .letter {
+    display: inline-block;
+    text-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+    will-change: transform, opacity;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Letter hover effect */
+.title-line .letter:hover {
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+}
+
+.first-name {
+    font-size: clamp(4rem, 15vw, 12rem);
+    color: var(--color-white);
+}
+
+.first-name .letter:hover {
+    color: var(--color-gray-300);
+}
+
+.last-name {
+    font-size: clamp(3.5rem, 13vw, 10rem);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-white);
+    text-stroke: 2px var(--color-white);
+}
+
+.last-name .letter:hover {
+    -webkit-text-stroke-color: var(--color-gray-400);
+}
+
+/* Subtitle */
+.hero-subtitle {
+    margin-top: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+}
+
+.subtitle-line {
+    width: 60px;
+    height: 1px;
+    background: var(--color-gray-600);
+    transition: width 0.6s var(--ease-out-expo);
+}
+
+.hero-subtitle:hover .subtitle-line {
+    width: 100px;
+}
+
+.hero-subtitle p {
+    font-size: var(--text-lg);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gray-400);
+    font-weight: 300;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.hero-subtitle:hover p {
+    color: var(--color-gray-300);
+    letter-spacing: 0.35em;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--space-10);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    transform: translateX(-50%) translateY(-5px);
+}
+
+.scroll-indicator span {
+    font-size: var(--text-xs);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gray-500);
+    transition: color 0.3s ease;
+}
+
+.scroll-indicator:hover span {
+    color: var(--color-white);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: var(--color-gray-700);
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-line-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-white);
+    animation: scrollDown 2s cubic-bezier(0.85, 0, 0.15, 1) infinite;
+}
+
+@keyframes scrollDown {
+    0% {
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+
+    51% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+    }
+
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+}
+
+/* Corner decorations */
+.corner-text {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-gray-600);
+    z-index: 10;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.corner-text:hover {
+    color: var(--color-white);
+    letter-spacing: 0.3em;
+}
+
+.top-left {
+    top: var(--space-8);
+    left: var(--space-8);
+}
+
+.bottom-right {
+    bottom: var(--space-8);
+    right: var(--space-8);
+}
+
+/* Gradient blobs */
+.gradient-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    animation: blobMove 20s ease-in-out infinite;
+}
+
+.gradient-blob.blob-1 {
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+}
+
+.gradient-blob.blob-2 {
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    bottom: -200px;
+    left: -200px;
+    animation-delay: -10s;
+}
+
+@keyframes blobMove {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(50px, -30px) scale(1.1); }
+    50% { transform: translate(-30px, 50px) scale(0.9); }
+    75% { transform: translate(40px, 20px) scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-subtitle {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .subtitle-line {
+        width: 40px;
+    }
+
+    .hero-subtitle p {
+        font-size: var(--text-sm);
+        letter-spacing: 0.2em;
+    }
+
+    .scroll-indicator {
+        bottom: var(--space-20);
+    }
+
+    .last-name {
+        -webkit-text-stroke: 1px var(--color-white);
+        text-stroke: 1px var(--color-white);
+    }
+
+    .corner-text {
+        font-size: var(--text-xs);
+    }
+
+    .top-left {
+        top: var(--space-4);
+        left: var(--space-4);
+    }
+
+    .bottom-right {
+        bottom: var(--space-4);
+        right: var(--space-4);
+    }
+
+    .gradient-blob {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-line {
+        display: none;
+    }
+}

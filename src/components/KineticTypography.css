@@ -1,0 +1,29 @@
+.kinetic-typography {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.lyric-word {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    opacity: 0;
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+    will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+    .lyric-word {
+        font-size: var(--text-2xl);
+    }
+}
